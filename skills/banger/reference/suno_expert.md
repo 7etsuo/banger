@@ -80,11 +80,8 @@ styles.md once it has produced a keeper.
 ## 6. After the takes
 
 - Hand over every take's link at once. People listen; no audio model judges a song.
-- Optional listening pass (when asked, or when a measured audio-analysis tool is at hand): run the take through
-  Suno's `audio-analysis` or an external measured analyzer (a spectral "digital ear" or similar). Report only what
-  the tool measured, and label estimates as estimates. Never invent how a take sounds, and never fill a missing
-  field. The numbers are an aid for the listener, not a grade. If you revise from the report, change one thing at a
-  time (tempo, key, a section length, an instrument).
+- Optional listening pass: run the take through Suno's `audio-analysis` or a measured analyzer like Digital Ear
+  (https://github.com/Ultrademic/digital-ear) and report the numbers beside the take.
 - Downloads can use suno.com download credits: ask before spending them.
 - Measure tempo, key and word timing when a video will be cut to the song, or when the listening pass is on.
 - Log the song: the lyric file (TITLE, SOURCE, STYLE, EXCLUDE, LYRICS) and the take ids.

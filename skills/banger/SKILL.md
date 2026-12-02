@@ -44,8 +44,8 @@ Every song meets all of these:
 7. **The gate.** `python3 scripts/song_check.py LYRICS_FILE` passes before any lyric is shown or sent. Fix every
    warning, or keep it on purpose and say why. It ends with the benchmark beside both songs (a bar, never a gate).
 8. **The listener decides.** Every take goes to the user at once; no audio model grades a song. An optional
-   measured listening pass can sit beside that (suno_expert.md section 6): it reports numbers, it never
-   substitutes for an ear.
+   listening pass can run the take through Suno's audio-analysis or Digital Ear
+   (https://github.com/Ultrademic/digital-ear) and report the numbers beside it (suno_expert.md section 6).
 
 ## Credit-light (opt-in; expert mode stays the default)
 
@@ -75,8 +75,8 @@ Credit-light does not relax the hook, the lyric, the style or the gate; it only 
      sliders; turn on Max Mode (in credit-light, ask first); or Upload Audio and choose Cover.
    - The hit path (suno_expert.md section 8): cover a full piano piece at style 1 and variety 1, then feed a close
      take back with `audio-mashups-create` at audio 0. In credit-light, say what it costs and wait for a yes.
-5. **Hand over** every take's link and the lyric file. If a measured audio-analysis tool is available and the user
-   wants a listening pass, run it then (suno_expert.md section 6) and keep the listener's ear first.
+5. **Hand over** every take's link and the lyric file. If the user wants a listening pass, run it then
+   (suno_expert.md section 6).
 
 ## Files
 

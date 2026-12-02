@@ -94,8 +94,8 @@ Variety 0, Style Influence 0.8, and a piano riff uploaded and covered so the son
    hook, then sets the lyric beside our two best songs (a bar, never a gate).
 9. **Credit-light, if you want it.** Expert mode stays the default. Ask for credit-light, or set `credit-light: true`
    in `house/RULES.md`, and it will ask before Max Mode, make one call (two takes) per round, and warn that the hit
-   path's 30-58 take runs cost a lot of credits. After the takes, an optional measured listening pass can report
-   numbers beside them; the listener still decides.
+   path's 30-58 take runs cost a lot of credits. After the takes, an optional listening pass can run a measured
+   analyzer such as [Digital Ear](https://github.com/Ultrademic/digital-ear) and report the numbers beside them.
 
 ## The riff library
 
@@ -136,12 +136,11 @@ your agent has Suno's MCP server connected, it can make the song itself.
 **Can I add my own rules?** Put them in `skills/banger/house/RULES.md`: your voice, banned words, approved styles.
 It is read first, wins over the defaults, and is never committed.
 
-**Can I use any song as a riff?** Use audio you have the rights to use (your own recordings, licensed tracks, or
-public-domain pieces). Do not pull riffs from current commercial hits. Suno's upload check also refuses audio it
+**Can I use any song as a riff?** Use audio you have the rights to use. Suno's upload check also refuses audio it
 recognises.
 
 **Does anything phone home?** No. The checks are plain Python with no network calls. The riff builder only fetches
-audio when you give it a URL (and only for audio you have the rights to use).
+audio when you give it a URL.
 
 ## Credits
 
