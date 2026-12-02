@@ -1,0 +1,123 @@
+{
+ "amazing_grace": {
+  "slug": "amazing_grace",
+  "title": "Amazing Grace (New Britain)",
+  "source": "traditional American hymn tune, 1829 (public domain)",
+  "tempo_bpm": 96,
+  "key": "G major",
+  "length_s": 8.0,
+  "wav": "riffs/wav/amazing_grace.wav",
+  "midi": "riffs/midi/amazing_grace.mid",
+  "license": "melody public domain; recording CC BY 4.0 (AgenC Studios)"
+ },
+ "canon_in_d": {
+  "slug": "canon_in_d",
+  "title": "Canon in D",
+  "source": "Johann Pachelbel, c. 1680 (public domain)",
+  "tempo_bpm": 120,
+  "key": "D major",
+  "length_s": 8.0,
+  "wav": "riffs/wav/canon_in_d.wav",
+  "midi": "riffs/midi/canon_in_d.mid",
+  "license": "melody public domain; recording CC BY 4.0 (AgenC Studios)"
+ },
+ "f_minor_adagio": {
+  "slug": "f_minor_adagio",
+  "title": "Adagio in F minor (the motif)",
+  "source": "original, AgenC Studios 2026",
+  "tempo_bpm": 54,
+  "key": "F minor",
+  "length_s": 8.0,
+  "wav": "riffs/wav/f_minor_adagio.wav",
+  "midi": "riffs/midi/f_minor_adagio.mid",
+  "license": "melody and recording CC BY 4.0 (AgenC Studios)"
+ },
+ "fur_elise": {
+  "slug": "fur_elise",
+  "title": "Fur Elise",
+  "source": "Ludwig van Beethoven, 1810 (public domain)",
+  "tempo_bpm": 200,
+  "key": "A minor",
+  "length_s": 8.0,
+  "wav": "riffs/wav/fur_elise.wav",
+  "midi": "riffs/midi/fur_elise.mid",
+  "license": "melody public domain; recording CC BY 4.0 (AgenC Studios)"
+ },
+ "greensleeves": {
+  "slug": "greensleeves",
+  "title": "Greensleeves",
+  "source": "traditional English, 16th century (public domain)",
+  "tempo_bpm": 170,
+  "key": "A minor",
+  "length_s": 8.0,
+  "wav": "riffs/wav/greensleeves.wav",
+  "midi": "riffs/midi/greensleeves.mid",
+  "license": "melody public domain; recording CC BY 4.0 (AgenC Studios)"
+ },
+ "gymnopedie_no1": {
+  "slug": "gymnopedie_no1",
+  "title": "Gymnopedie No. 1",
+  "source": "Erik Satie, 1888 (public domain)",
+  "tempo_bpm": 92,
+  "key": "D major",
+  "length_s": 8.0,
+  "wav": "riffs/wav/gymnopedie_no1.wav",
+  "midi": "riffs/midi/gymnopedie_no1.mid",
+  "license": "melody public domain; recording CC BY 4.0 (AgenC Studios)"
+ },
+ "human_in_the_loop": {
+  "slug": "human_in_the_loop",
+  "title": "Human in the Loop (chorus hook)",
+  "source": "original, AgenC Studios 2026",
+  "tempo_bpm": 116,
+  "key": "D major",
+  "length_s": 8.0,
+  "wav": "riffs/wav/human_in_the_loop.wav",
+  "midi": "riffs/midi/human_in_the_loop.mid",
+  "license": "melody and recording CC BY 4.0 (AgenC Studios)"
+ },
+ "mountain_king": {
+  "slug": "mountain_king",
+  "title": "In the Hall of the Mountain King",
+  "source": "Edvard Grieg, 1875 (public domain)",
+  "tempo_bpm": 132,
+  "key": "B minor",
+  "length_s": 8.0,
+  "wav": "riffs/wav/mountain_king.wav",
+  "midi": "riffs/midi/mountain_king.mid",
+  "license": "melody public domain; recording CC BY 4.0 (AgenC Studios)"
+ },
+ "ode_to_joy": {
+  "slug": "ode_to_joy",
+  "title": "Ode to Joy (Symphony No. 9)",
+  "source": "Ludwig van Beethoven, 1824 (public domain)",
+  "tempo_bpm": 120,
+  "key": "D major",
+  "length_s": 8.0,
+  "wav": "riffs/wav/ode_to_joy.wav",
+  "midi": "riffs/midi/ode_to_joy.mid",
+  "license": "melody public domain; recording CC BY 4.0 (AgenC Studios)"
+ },
+ "sakura": {
+  "slug": "sakura",
+  "title": "Sakura Sakura",
+  "source": "traditional Japanese (public domain)",
+  "tempo_bpm": 112,
+  "key": "A minor (miyako-bushi)",
+  "length_s": 8.0,
+  "wav": "riffs/wav/sakura.wav",
+  "midi": "riffs/midi/sakura.mid",
+  "license": "melody public domain; recording CC BY 4.0 (AgenC Studios)"
+ },
+ "swan_lake": {
+  "slug": "swan_lake",
+  "title": "Swan Lake (Scene)",
+  "source": "Pyotr Ilyich Tchaikovsky, 1876 (public domain)",
+  "tempo_bpm": 120,
+  "key": "B minor",
+  "length_s": 8.0,
+  "wav": "riffs/wav/swan_lake.wav",
+  "midi": "riffs/midi/swan_lake.mid",
+  "license": "melody public domain; recording CC BY 4.0 (AgenC Studios)"
+ }
+}

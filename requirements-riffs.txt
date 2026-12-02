@@ -1,0 +1,12 @@
+# Only needed to BUILD new riffs (scripts/build.sh). The lyric checks need nothing but Python 3.
+# Also install ffmpeg (and yt-dlp if your song list uses URLs or searches); FluidSynth + a piano .sf2 for the best sound.
+torch
+transformers>=4.40
+essentia
+librosa
+pretty_midi
+soundfile
+scipy
+numpy
+faster-whisper
+yt-dlp

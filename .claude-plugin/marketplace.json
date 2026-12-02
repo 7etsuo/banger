@@ -1,0 +1,8 @@
+{
+  "name": "banger",
+  "owner": { "name": "AgenC Studios" },
+  "description": "BANGER: an agent skill for writing hit songs with Suno",
+  "plugins": [
+    { "name": "banger", "source": "./", "description": "Write hit songs with Suno in expert mode: hook-first lyrics, proven style prompts, expert settings, piano riff seeds and a lyric gate. Use whenever a song, lyric or style prompt is written or made." }
+  ]
+}

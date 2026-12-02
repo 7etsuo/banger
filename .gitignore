@@ -1,0 +1,7 @@
+# your private rules, banned words, styles and riffs: never committed
+skills/banger/house/
+house/
+__pycache__/
+*.pyc
+.DS_Store
+.venv/

@@ -1,0 +1,27 @@
+name: checks
+on: [push, pull_request]
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Manifests and SKILL.md frontmatter
+        run: |
+          pip install -q pyyaml
+          python - <<'PY'
+          import json, yaml
+          for f in ['.claude-plugin/marketplace.json', '.claude-plugin/plugin.json', '.cursor-plugin/marketplace.json',
+                    '.agents/plugins/marketplace.json', 'plugin.json', 'gemini-extension.json', 'skills/banger/riffs/index.json']:
+              json.load(open(f))
+          fm = yaml.safe_load(open('skills/banger/SKILL.md').read().split('---')[1])
+          assert fm['name'] == 'banger' and 0 < len(fm['description']) <= 1024 and set(fm) <= {'name', 'description', 'license', 'compatibility', 'metadata', 'allowed-tools'}
+          print('manifests ok')
+          PY
+      - name: Example lyrics pass the expert gate
+        run: |
+          for f in examples/lyrics/*.txt; do python3 skills/banger/scripts/song_check.py "$f" --strict; done
+      - name: Installer
+        run: sh -n install.sh && HOME=$(mktemp -d) sh -c 'mkdir -p $HOME/.claude && sh install.sh && test -L $HOME/.claude/skills/banger'

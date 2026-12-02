@@ -1,0 +1,10 @@
+{
+  "name": "banger",
+  "version": "1.0.0",
+  "description": "Write hit songs with Suno in expert mode: hook-first lyrics, proven style prompts, expert settings, piano riff seeds and a lyric gate. Use whenever a song, lyric or style prompt is written or made.",
+  "author": { "name": "AgenC Studios" },
+  "homepage": "https://github.com/7etsuo/banger",
+  "repository": "https://github.com/7etsuo/banger",
+  "license": "MIT",
+  "keywords": ["suno", "songwriting", "lyrics", "music", "ai-music", "agent-skills"]
+}
