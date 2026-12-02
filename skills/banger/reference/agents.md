@@ -28,6 +28,7 @@ lines and runs `lyric_check.py` and `meter_check.py`. Writers never see each oth
 
 ## Card 3: riff scout (growing the library)
 
-Find current songs with strong melodic hooks: the newest Billboard Hot 100 and Spotify global charts, plus dance,
-K-pop, film and game themes. Return `[slug, "Artist Title official audio", [[title words]]]` rows for
-`scripts/build.sh`, skipping songs already in riffs/index.json and songs whose hook is someone else's older melody.
+Propose new riff sources the owner has the rights to use: their own recordings, licensed tracks, or public-domain
+pieces. Return `[slug, source, [[title words]]]` rows for `scripts/build.sh`, skipping songs already in
+riffs/index.json and songs whose hook is someone else's older melody. Do not fetch current commercial hits, and do
+not hand yt-dlp a chart search or an official-audio URL you do not have the rights to.

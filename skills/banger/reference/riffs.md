@@ -39,7 +39,7 @@ MIDI beside it so it can be moved to another key or tempo.
 `scripts/build.sh SONGS.json` turns songs into riffs: it finds the hook (from the title words in the lyrics, or the
 loudest 8 s), transcribes the piano with Pop2Piano, keeps the 8 s around the hook, lifts the tune over the chords and
 renders a WAV. Use audio you have the rights to use: your own songs and demos, licensed tracks, public-domain
-recordings.
+recordings. Do not point yt-dlp at current commercial hits; a bare search phrase is treated as `ytsearch1:`.
 
 1. Install the extras: `pip install -r requirements-riffs.txt` (repo root). A GPU helps; the CPU works, slower.
 2. Write a list: `[["my_slug", "/path/to/song.wav", [["title", "words"]]], ...]`. The second field is a local file or
