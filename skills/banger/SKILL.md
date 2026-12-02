@@ -12,7 +12,8 @@ mode.
 ## House rules first
 
 If `house/RULES.md` exists next to this file, read it before anything else: it holds the owner's own rules (voice,
-banned words, approved styles) and it wins over everything below. It is never committed (see `.gitignore`).
+banned words, approved styles, and optional `credit-light: true`) and it wins over everything below. It is never
+committed (see `.gitignore`).
 
 ## Expert mode (always on)
 
@@ -37,11 +38,24 @@ Every song meets all of these:
    on a riff cover, `duration` with about 30 s of headroom, an Exclude list (suno_expert.md section 1).
    - When the seed is a full piano piece or a take you love, take the hit path instead: style 1, variety 1,
      duration unset (suno_expert.md section 8).
+   - In credit-light, ask before Max Mode, and confirm before the hit path (see below).
 6. **A melodic seed** when it helps: a riff from `riffs/`, or the user's own tune or piano piece (both of our best
    songs grew from a full piano recording), uploaded to Suno and covered.
 7. **The gate.** `python3 scripts/song_check.py LYRICS_FILE` passes before any lyric is shown or sent. Fix every
    warning, or keep it on purpose and say why. It ends with the benchmark beside both songs (a bar, never a gate).
-8. **The listener decides.** Every take goes to the user at once; no audio model grades a song.
+8. **The listener decides.** Every take goes to the user at once; no audio model grades a song. An optional
+   listening pass can run the take through Suno's audio-analysis or Digital Ear
+   (https://github.com/Ultrademic/digital-ear) and report the numbers beside it (suno_expert.md section 6).
+
+## Credit-light (opt-in; expert mode stays the default)
+
+Expert mode stays on unless the user asks for credit-light, or `house/RULES.md` sets `credit-light: true`.
+Credit-light does not relax the hook, the lyric, the style or the gate; it only spends fewer Suno credits:
+
+1. Ask before turning on Max Mode.
+2. One call (two takes) per round; confirm before another call.
+3. Before the hit path, say that our keepers took about 30 and 58 takes, which costs a lot of credits, and wait
+   for a yes.
 
 ## The run
 
@@ -58,10 +72,11 @@ Every song meets all of these:
      `audio-covers-create` with `id` = the upload, `lyrics`, `style`, `negative_style`, `controls`, `duration`,
      `max_mode`; then `audio-wait`.
    - Suno's website: Create, Custom mode; paste the lyric and the style; open More options for Exclude Styles and the
-     sliders; turn on Max Mode; or Upload Audio and choose Cover.
+     sliders; turn on Max Mode (in credit-light, ask first); or Upload Audio and choose Cover.
    - The hit path (suno_expert.md section 8): cover a full piano piece at style 1 and variety 1, then feed a close
-     take back with `audio-mashups-create` at audio 0.
-5. **Hand over** every take's link and the lyric file.
+     take back with `audio-mashups-create` at audio 0. In credit-light, say what it costs and wait for a yes.
+5. **Hand over** every take's link and the lyric file. If the user wants a listening pass, run it then
+   (suno_expert.md section 6).
 
 ## Files
 

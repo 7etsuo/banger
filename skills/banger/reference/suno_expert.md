@@ -11,14 +11,16 @@ it: section 8 (hits_study.md).
 |---|---|---|
 | mode | custom: `lyrics` + `style` + `negative_style` | a real song is never Simple mode |
 | `model` | omit (the plan default is `v6`; all our takes ran v6) | v6 is the most complete; v6-wild only to explore a blend, then finish on v6 |
-| `max_mode` | `true` | expert mode; Suno advises it for songs over two minutes, close covers and steady vocals |
+| `max_mode` | `true` (ask first in credit-light) | expert mode; Suno advises it for songs over two minutes, close covers and steady vocals |
 | `controls.variety` | `0` | keeps the style word for word (52 of 54 takes at 0; 30 of 30 rewritten at Normal); both of our best songs ran 1 on the hit path (section 8) |
 | `controls.style_influence` | `0.8` (0.75-0.9) for a detailed style; about `0.4` for a three-word fusion | detailed prompts need strong adherence; both of our best songs ran 1 |
 | `controls.audio_influence` | `0.72` on a riff cover (0.65-0.85; higher stays closer to the riff) | scored best of six takes in our tests |
 | `controls.weirdness` | leave unset | default 50 % is normal |
 | `duration` | what the lyric needs plus about 30 s: about 200-220 for a 150-250-word dance lyric | our covers at 180 came back 178.7-180.0 s, so they likely hit the cap; a clip that hits it can end abruptly; neither of our best songs' records shows one, and they came back 4:12 and 4:34 |
 | `vocal_gender` | `female` on audio-create when the song has one female lead | covers take the voice from the style text |
-| takes | one call (two songs) per song unless asked for more | one call already gives two takes to choose from |
+| takes | one call (two songs) per song unless asked for more | one call already gives two takes to choose from; in credit-light, confirm before a second call |
+
+In credit-light (SKILL.md), ask before Max Mode and stay at one call (two takes) until the user asks for more.
 
 ## 2. Writing a style (when none in styles.md fits)
 
@@ -78,8 +80,10 @@ styles.md once it has produced a keeper.
 ## 6. After the takes
 
 - Hand over every take's link at once. People listen; no audio model judges a song.
+- Optional listening pass: run the take through Suno's `audio-analysis` or a measured analyzer like Digital Ear
+  (https://github.com/Ultrademic/digital-ear) and report the numbers beside the take.
 - Downloads can use suno.com download credits: ask before spending them.
-- Measure tempo, key and word timing only when a video will be cut to the song.
+- Measure tempo, key and word timing when a video will be cut to the song, or when the listening pass is on.
 - Log the song: the lyric file (TITLE, SOURCE, STYLE, EXCLUDE, LYRICS) and the take ids.
 - When a take comes close to a keeper, the hit path's next step (section 8) is a mashup of that take with its parent,
   with the same lyric and style.
@@ -115,7 +119,9 @@ The hit path is for when you have a full piano piece or a take you love, or want
 3. When a take comes close, feed it back: a mashup of it with its parent (or the piano) at audio 0, with the same
    lyric and style (`audio-mashups-create` on Suno's MCP server). THE NEXT PAGE's last steps were mashups like this;
    the final one ran at audio 0.
-4. Pick by ear, take by take. Each call gives two; ours took about 30 and 58 takes to find the keeper.
+4. Pick by ear, take by take. Each call gives two; ours took about 30 and 58 takes to find the keeper. That path
+   spends a lot of credits; in credit-light, say so and wait for a yes before starting it, and confirm before each
+   further call.
 5. Read the stored style on every take (Variety 1 can rewrite it), and measure the tempo (Suno ran one 8 BPM fast).
 
 The section 1 defaults stay for a quick cover of a short riff; they scored best in our riff tests.

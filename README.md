@@ -92,6 +92,10 @@ Variety 0, Style Influence 0.8, and a piano riff uploaded and covered so the son
    mashup.
 8. **A gate before Suno.** `song_check.py` runs the meter check, the cliche scan and the lyric-box lint, counts the
    hook, then sets the lyric beside our two best songs (a bar, never a gate).
+9. **Credit-light, if you want it.** Expert mode stays the default. Ask for credit-light, or set `credit-light: true`
+   in `house/RULES.md`, and it will ask before Max Mode, make one call (two takes) per round, and warn that the hit
+   path's 30-58 take runs cost a lot of credits. After the takes, an optional listening pass can run a measured
+   analyzer such as [Digital Ear](https://github.com/Ultrademic/digital-ear) and report the numbers beside them.
 
 ## The riff library
 
