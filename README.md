@@ -17,14 +17,14 @@ lyric and the style prompt, checks all of them, sets Suno up in expert mode and 
 | your agent | command |
 |---|---|
 | Grok | `grok plugin install 7etsuo/banger --trust` |
-| AgenC Core | `agenc plugin install https://github.com/7etsuo/banger --scope user` |
+| AgenC Core | `curl -fsSL https://raw.githubusercontent.com/7etsuo/banger/main/install.sh \| sh` (AgenC reads it from `~/.agents/skills`) |
 | any agent (80+ supported) | `npx skills add 7etsuo/banger` |
 | Claude Code | `/plugin marketplace add 7etsuo/banger` then `/plugin install banger@banger` |
 | Codex | `codex plugin marketplace add 7etsuo/banger`, then `/plugins` |
 | Gemini CLI | `gemini extensions install https://github.com/7etsuo/banger` |
 | GitHub Copilot | `gh skill install 7etsuo/banger` |
 | Amp | `amp skill add 7etsuo/banger` |
-| everything else (Cursor, Devin/Windsurf, Cline, Roo, OpenCode, Goose, Kiro, Droid), or Grok and AgenC without the CLI | `curl -fsSL https://raw.githubusercontent.com/7etsuo/banger/main/install.sh \| sh` |
+| everything else (Cursor, Devin/Windsurf, Cline, Roo, OpenCode, Goose, Kiro, Droid) | `curl -fsSL https://raw.githubusercontent.com/7etsuo/banger/main/install.sh \| sh` |
 
 Then ask your agent:
 
