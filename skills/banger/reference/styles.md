@@ -27,6 +27,13 @@ Experimental bass, heavy half-time pulse split by free-time noise passages; fema
 - Lyrics: a short chopped phrase for the loops, close breathy verse lines, a hushed last line for the piano outro.
 - Cues: `[Intro: clipped chopped vocal loop, circuit-bent toy synth]`, `[Drop: aggressively chopped loops, processed
   electric bass]`, `[Bridge: sudden silence]`, `[Outro: hushed piano only]`.
+- HELLO WORLD, one of our two best songs (reference/hits_study.md), came from this style's ancestor, as stored on the
+  take: "Experimental bass with a female voice shifting from clipped, aggressively chopped loops to close, breathy
+  phrases, widening into a choir answering the final drop; fractured edits and abrupt cuts; heavy half-time pulse
+  split by free-time noise passages; processed electric bass drives against circuit-bent toy synth, with a hushed
+  piano-only outro".
+  - It was a cover of a solo piano piece at audio 1, style 1, variety 1, Max Mode, with no Exclude.
+  - It kept the piano's 79 BPM half-time.
 
 ## 3. Drum & Bass (174 BPM)
 
@@ -51,6 +58,11 @@ French house, low-pass filtering, sidechain compression, selective flanger and p
 - Cues: `[Intro: filtered disco guitar, low-pass opening]`, `[Verse 1: dry husky vocoder lead, Rhodes and bass]`,
   `[Pre-Chorus: stacked harmonies, filter sweeping up]`, `[Drop: vocoder chops, sidechained disco guitar]`,
   `[Breakdown: vocoder alone, flanger]`, `[Final Chorus: highest notes, filter fully open]`.
+- THE NEXT PAGE, the other of our two best songs, used this text word for word, on a mashup at style 1, variety 1,
+  audio 0, Max Mode.
+  - Exclude was `male vocals` only.
+  - A five-tag production header sat at the top of the lyric box.
+  - Suno ran it at about 130 BPM (124 rising to 132), not 122, in A-flat major.
 
 ## 5. Power ballad (half-time)
 
@@ -66,3 +78,5 @@ Powerful full-voice lead, beginning hushed and close before opening into sustain
   30 s of headroom over what the lyric needs (suno_expert.md section 1). These gave full 3-minute songs from
   8-second riffs in our tests.
 - Match a style to a riff by tempo first (the cover tends to keep the riff's tempo), then by mood.
+- The hit path (suno_expert.md section 8): both of our best songs ran style_influence 1 and variety 1 with no
+  duration on record, from a full piano recording. Use it when such a seed or a take you love exists.

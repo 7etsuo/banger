@@ -6,9 +6,10 @@
 
 **An agent skill that writes songs the way hit writers do: hook first, with Suno settings that actually work.**
 
-Its rules come from a study of what makes songs stick: earworm research, Billboard hit data and Pat Pattison's
-prosody. Its Suno settings come from Suno's docs and community A/B tests. Give it an idea; it writes the hook, the
-lyric and the style prompt, checks all of them, sets Suno up in expert mode and can seed the song with a piano riff.
+Its rules come from a study of what makes songs stick (earworm research, Billboard hit data and Pat Pattison's
+prosody) and from measuring our two best songs. Its Suno settings come from Suno's docs, community A/B tests and the
+takes that made those songs. Give it an idea; it writes the hook, the lyric and the style prompt, checks all of them,
+sets the lyric beside both songs, sets Suno up in expert mode and can seed the song with a piano riff.
 
 [![checks](https://github.com/7etsuo/banger/actions/workflows/checks.yml/badge.svg)](https://github.com/7etsuo/banger/actions/workflows/checks.yml)
 
@@ -50,6 +51,17 @@ $ python3 skills/banger/scripts/song_check.py examples/lyrics/when_the_lights_co
 == lint: 12 tags, 28 sung lines, 209 words, 1508 characters
 == summary
 0 expert-mode warnings
+
+== benchmark: beside HELLO WORLD and THE NEXT PAGE (a bar, never a gate)
+                                   this lyric                     HELLO WORLD                    THE NEXT PAGE
+hook first heard                   line 1 (intro, 0 words in)     line 3 (spoken, 5 words in)    line 3 (intro, 21 words in)
+chorus syllables a line            5.4                            5.5                            10.2
+lines with "you" (%)               32                             48                             47
+...
+  HAS  the title is heard before verse 1 (both songs, at 0:13 and 0:16)
+  NO   a spoken line turns the story (a countdown by a second voice; the singer's own aside)
+...
+4 of 10 moves
 ```
 
 Then the Suno side, set up the way the research says: custom mode, one of the proven styles word for word, Max Mode,
@@ -58,20 +70,28 @@ Variety 0, Style Influence 0.8, and a piano riff uploaded and covered so the son
 ## How it works: expert mode, always
 
 1. **Hook first.** The title is the hook: a phrase people already say, with a twist. 3-8 syllables, sung 6+ times,
-   something catchy in the first 10 seconds, and turned in the last chorus.
-2. **Verses gallop, the chorus lands.** Verses in loose anapestic tetrameter (four beats, conversational sentences).
-   The chorus switches to short downbeat lines with long notes. That is the study's verdict on meter.
-3. **Exact rhymes, no AI cliches.** Every couplet rhymes, and a perfect rhyme lands on the title. Whole cliche
+   something catchy in the first 10 seconds, the title itself heard by 0:15, and turned in the last chorus.
+2. **The moves of our two best songs.** HELLO WORLD and THE NEXT PAGE were measured from the audio (structure,
+   syllable rates, pitch, where the title lands). They share twelve moves: the singer talks to you, a fear turned into
+   love, a phrase everyone owns made bigger, a spoken turn, a held breath before a turned last chorus, an ending that
+   lands on the title. Every lyric is set beside them.
+3. **Two proven verse shapes, a chorus set apart.** Verses in loose anapestic tetrameter (four beats, conversational
+   sentences) or long storytelling lines (13-17 syllables over a half-time beat). The chorus stands apart: shorter,
+   slower, higher or held.
+4. **Exact rhymes, no AI cliches.** Every couplet rhymes, and a perfect rhyme lands on the title. Whole cliche
    families are banned (neon, echoes, shadows, embers, "rise from the ashes"...), drawn from a comparison of 60,000
    Suno lyrics with 40,000 human ones.
-4. **The lyric box Suno honours.** Numbered verses, at most two cues per tag, no parentheses (Suno sings them), every
-   repeat written out, `[End]` to finish.
-5. **Proven styles.** Five style prompts that produced keepers (Cinematic Deep House, Experimental bass, Drum & Bass,
+5. **The lyric box Suno honours.** Numbered verses, two cues per tag (three at most), no parentheses (Suno sings
+   them), every section written out (Suno skipped one written as shorthand), silences between lines, `[End]` to
+   finish.
+6. **Proven styles.** Five style prompts that produced keepers (Cinematic Deep House, Experimental bass, Drum & Bass,
    French house, Power ballad), each with its tempo, Exclude list and section cues.
-6. **Expert settings.** Custom mode, Max Mode, Variety 0 (keeps your style text word for word: 52 of 54 takes),
-   Style Influence 0.8, Audio Influence 0.72 on a riff cover, and duration with headroom.
-7. **A gate before Suno.** `song_check.py` runs the meter check, the cliche scan and the lyric-box lint, and counts
-   the hook.
+7. **Expert settings.** Custom mode, Max Mode, Variety 0 (keeps your style text word for word: 52 of 54 takes),
+   Style Influence 0.8, Audio Influence 0.72 on a riff cover, and duration with headroom. With a full piano piece or
+   a take you love, the hit path our best songs took: Style Influence 1, Variety 1, and the best take fed back as a
+   mashup.
+8. **A gate before Suno.** `song_check.py` runs the meter check, the cliche scan and the lyric-box lint, counts the
+   hook, then sets the lyric beside our two best songs (a bar, never a gate).
 
 ## The riff library
 
@@ -90,6 +110,7 @@ hook, transcribes it with Pop2Piano, cuts 8 seconds and renders a WAV with its M
 | file | what it found |
 |---|---|
 | [great_songs_study.md](skills/banger/reference/great_songs_study.md) | Hooks, melody, meter, rhyme and structure, from music-cognition papers, Billboard data and hit writers, with sources |
+| [hits_study.md](skills/banger/reference/hits_study.md) | Our two best songs measured from the audio: structure, syllable rates, pitch, the Suno settings that made them, and what Suno did with their lyric boxes |
 | [suno_style_research.md](skills/banger/reference/suno_style_research.md) | The style field and every slider, tagged by evidence: official, tested or anecdotal |
 | [suno_lyrics_research.md](skills/banger/reference/suno_lyrics_research.md) | Which lyric-box tags, cues and punctuation Suno actually follows |
 
@@ -97,7 +118,9 @@ Some of the findings the skill applies:
 - each extra chorus repeat raised a song's odds of reaching #1;
 - half of 2024's #1s sang the title 6-10 times;
 - earworms are faster, follow a common contour and carry one surprising interval;
-- intros fell from over 20 s to about 5 s, so the hook comes inside 10 seconds.
+- intros fell from over 20 s to about 5 s, so the hook comes inside 10 seconds;
+- our two best songs sang the title by 0:16, held the first chorus to 1:14 and 1:21, and ran past four minutes with
+  about 500 sung words.
 
 ## FAQ
 
