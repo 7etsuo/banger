@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "banger",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Write hit songs with Suno in expert mode: hook-first lyrics, proven style prompts, expert settings, piano riff seeds and a lyric gate. Use whenever a song, lyric or style prompt is written or made.",
   "author": {
     "name": "AgenC Studios"
