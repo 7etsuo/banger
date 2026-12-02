@@ -37,8 +37,9 @@ if [ "${1:-}" = --project ]; then
 fi
 act=put; [ "${1:-}" = --uninstall ] && act=unput
 echo "banger: $act from $ROOT"
-has .codex .gemini .copilot .cursor .grok .config/opencode .config/goose .config/amp .roo .factory .config/devin .agents \
+has .agenc .codex .gemini .copilot .cursor .config/opencode .config/goose .config/amp .roo .factory .config/devin .agents \
   && $act "$HOME/.agents/skills"
+has .grok && $act "$HOME/.grok/skills"
 has .claude && $act "$HOME/.claude/skills"
 has .cline && $act "$HOME/.cline/skills"
 has .kiro && $act "$HOME/.kiro/skills"

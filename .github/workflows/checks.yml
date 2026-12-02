@@ -14,7 +14,7 @@ jobs:
           python - <<'PY'
           import json, yaml
           for f in ['.claude-plugin/marketplace.json', '.claude-plugin/plugin.json', '.cursor-plugin/marketplace.json',
-                    '.agents/plugins/marketplace.json', 'plugin.json', 'gemini-extension.json', 'skills/banger/riffs/index.json']:
+                    '.agents/plugins/marketplace.json', '.agenc-plugin/plugin.json', 'plugin.json', 'gemini-extension.json', 'skills/banger/riffs/index.json']:
               json.load(open(f))
           fm = yaml.safe_load(open('skills/banger/SKILL.md').read().split('---')[1])
           assert fm['name'] == 'banger' and 0 < len(fm['description']) <= 1024 and set(fm) <= {'name', 'description', 'license', 'compatibility', 'metadata', 'allowed-tools'}
